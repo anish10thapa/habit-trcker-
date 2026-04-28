@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><link rel="icon" type="image/png" href="assets/logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitNet — AI Helper</title>
+    <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/ai-helper.css">
+</head>
+<body>
+<div class="app-layout">
+    <div class="main-content">
+        <div class="page-header"><h1>AI Helper 🤖</h1><p>Your study assistant for math, science, and more</p></div>
+        <div class="ai-layout">
+            <div class="chat-container">
+                <div class="quick-actions">
+                    <button class="quick-action" data-cat="math">🔢 Math Solver</button>
+                    <button class="quick-action" data-cat="science">🔬 Science</button>
+                    <button class="quick-action" data-cat="concept">📖 Explain Concept</button>
+                    <button class="quick-action" data-cat="quiz">📝 Generate Quiz</button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">Hey! I'm your AI study helper. Ask me anything about math, science, or any concept you want to understand. I can also generate quizzes! 🚀</div>
+                </div>
+                <div class="chat-input-area">
+                    <select class="form-input" id="aiCategory" style="width:140px;flex:none">
+                        <option value="general">General</option>
+                        <option value="math">Math</option>
+                        <option value="science">Science</option>
+                        <option value="concept">Concept</option>
+                    </select>
+                    <input type="text" id="aiInput" placeholder="Ask anything..." autocomplete="off">
+                    <button class="btn btn-primary" id="aiSendBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/utils.js"></script><script src="js/nav.js"></script>
+<script src="js/ai-helper.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><link rel="icon" type="image/png" href="assets/logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitNet — Boards</title>
+    <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/boards.css">
+</head>
+<body>
+<div class="app-layout">
+    <div class="main-content">
+        <div class="page-header"><h1>Practice Boards 🎨</h1><p>Draw, practice, and save your work</p></div>
+
+        <div class="board-toolbar" id="toolbar">
+            <button class="tool-btn active" data-tool="pen" title="Pen">✏️</button>
+            <button class="tool-btn" data-tool="line" title="Line">📏</button>
+            <button class="tool-btn" data-tool="rect" title="Rectangle">⬜</button>
+            <button class="tool-btn" data-tool="circle" title="Circle">⭕</button>
+            <button class="tool-btn" data-tool="eraser" title="Eraser">🧹</button>
+            <div class="tool-separator"></div>
+            <input type="color" id="colorPicker" value="#f6c343" style="width:38px;height:38px;border:none;cursor:pointer;border-radius:8px">
+            <select id="brushSize" class="form-input" style="width:70px;padding:6px 8px;font-size:0.8rem">
+                <option value="2">Thin</option>
+                <option value="4" selected>Normal</option>
+                <option value="8">Thick</option>
+                <option value="14">Bold</option>
+            </select>
+            <div class="tool-separator"></div>
+            <button class="btn btn-sm btn-secondary" id="undoBtn">↩ Undo</button>
+            <button class="btn btn-sm btn-secondary" id="clearBtn">🗑 Clear</button>
+            <button class="btn btn-sm btn-primary" id="saveBtn">💾 Save</button>
+        </div>
+
+        <div class="board-layout">
+            <div class="canvas-container">
+                <canvas id="boardCanvas"></canvas>
+            </div>
+            <div class="board-sidebar">
+                <h3 style="font-weight:700;margin-bottom:12px">Saved Boards</h3>
+                <div id="savedBoards"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/utils.js"></script><script src="js/nav.js"></script>
+<script src="js/boards.js"></script>
+</body>
+</html>

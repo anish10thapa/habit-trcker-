@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="assets/logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HabitNet Dashboard — Track your habits, XP, and progress at a glance.">
+    <title>HabitNet — Dashboard</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <div class="main-content" id="mainContent">
+            <div class="page-header">
+                <h1 id="greetingText">Good Morning 👋</h1>
+                <p>Here's your productivity overview</p>
+            </div>
+
+            <!-- Daily Challenge -->
+            <div class="daily-challenge animate-slide-up" id="dailyChallenge" style="display:none">
+                <div class="challenge-icon">🎯</div>
+                <div class="challenge-info">
+                    <h3 id="challengeTitle">Loading...</h3>
+                    <p id="challengeDesc"></p>
+                </div>
+                <span class="challenge-xp" id="challengeXP">+0 XP</span>
+                <button class="btn btn-sm btn-primary" id="completeChallenge">Complete</button>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="stats-grid animate-slide-up">
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value" id="statXP">0</div>
+                    <div class="stat-label">Total XP</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="statLevel">1</div>
+                    <div class="stat-label">Level</div>
+                    <div class="progress-bar" style="margin-top:8px">
+                        <div class="progress-fill" id="levelProgress" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏅</div>
+                    <div class="stat-value" id="statRank">Bronze</div>
+                    <div class="stat-label">Rank</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="statStreak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💪</div>
+                    <div class="stat-value" id="statDiscipline">100%</div>
+                    <div class="stat-label">Discipline</div>
+                </div>
+            </div>
+
+            <!-- Today's Habits Quick View -->
+            <div class="chart-card animate-slide-up" style="margin-bottom:20px">
+                <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px">📋 Today's Habits</h3>
+                <div id="todayHabitsList" style="display:flex;flex-direction:column;gap:8px">
+                    <div class="empty-state" style="padding:16px"><p>Loading habits...</p></div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>📊 Daily Habit Completion</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="habitBarChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>📈 Weekly XP Progress</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="xpLineChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>🥧 Habit Distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="habitPieChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>🗓️ Monthly Heatmap</h3>
+                    <div id="heatmapContainer" class="heatmap-grid"></div>
+                </div>
+            </div>
+
+            <!-- Bottom: Leaderboard + Activity -->
+            <div class="bottom-grid">
+                <div class="leaderboard-card">
+                    <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px">🏆 Leaderboard</h3>
+                    <div class="leaderboard-tabs">
+                        <div class="lb-tab active" data-period="daily">Daily</div>
+                        <div class="lb-tab" data-period="weekly">Weekly</div>
+                        <div class="lb-tab" data-period="monthly">Monthly</div>
+                    </div>
+                    <!-- Global Rank Banner -->
+                    <div id="globalRankBanner" style="display:flex;gap:12px;margin:12px 0;flex-wrap:wrap">
+                        <div style="flex:1;min-width:80px;background:var(--bg-elevated);border-radius:var(--radius-md);padding:10px;text-align:center">
+                            <div style="font-size:1.3rem;font-weight:800;color:var(--gold-primary)" id="lbMyRank">#?</div>
+                            <div style="font-size:0.68rem;color:var(--text-muted);text-transform:uppercase">Your Rank</div>
+                        </div>
+                        <div style="flex:1;min-width:80px;background:var(--bg-elevated);border-radius:var(--radius-md);padding:10px;text-align:center">
+                            <div style="font-size:1.3rem;font-weight:800;color:var(--text-primary)" id="lbTotalUsers">0</div>
+                            <div style="font-size:0.68rem;color:var(--text-muted);text-transform:uppercase">Total Users</div>
+                        </div>
+                        <div style="flex:1;min-width:80px;background:var(--bg-elevated);border-radius:var(--radius-md);padding:10px;text-align:center">
+                            <div style="font-size:1.3rem;font-weight:800;color:var(--success)" id="lbPercentile">0%</div>
+                            <div style="font-size:0.68rem;color:var(--text-muted);text-transform:uppercase">Top %</div>
+                        </div>
+                    </div>
+                    <!-- Leaderboard Chart -->
+                    <div style="height:180px;margin-bottom:12px"><canvas id="lbBarChart"></canvas></div>
+                    <div id="leaderboardList"></div>
+                </div>
+                <div class="activity-card">
+                    <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px">📡 Activity Feed</h3>
+                    <div id="activityFeed">
+                        <div class="empty-state">
+                            <div class="empty-icon">📡</div>
+                            <p>No recent activity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/realtime.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

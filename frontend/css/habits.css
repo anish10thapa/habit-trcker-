@@ -1,0 +1,39 @@
+/* Habits Page */
+.habits-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.habits-filter { display: flex; gap: 8px; }
+.filter-btn { padding: 6px 14px; border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 600; cursor: pointer; background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-default); transition: all var(--transition-fast); }
+.filter-btn.active { background: var(--gold-gradient); color: #0a0a0f; border-color: transparent; }
+
+.habit-list { display: flex; flex-direction: column; gap: 12px; }
+
+.habit-item { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 18px 20px; display: flex; align-items: center; gap: 16px; transition: all var(--transition-base); }
+.habit-item:hover { border-color: var(--border-hover); transform: translateX(4px); }
+.habit-item.completed { opacity: 0.6; }
+.habit-item.completed .habit-check { background: var(--success); border-color: var(--success); color: white; }
+
+.habit-check { width: 36px; height: 36px; border-radius: var(--radius-md); border: 2px solid var(--border-default); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all var(--transition-fast); font-size: 1rem; flex-shrink: 0; }
+.habit-check:hover { border-color: var(--gold-primary); background: rgba(246,195,67,0.1); }
+
+.habit-info { flex: 1; }
+.habit-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+.habit-meta { display: flex; gap: 8px; align-items: center; }
+
+.habit-type-badge { display: inline-flex; padding: 2px 8px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 600; }
+.type-study { background: rgba(59,130,246,0.12); color: #60a5fa; }
+.type-normal { background: rgba(246,195,67,0.12); color: #f6c343; }
+.type-simple { background: rgba(34,197,94,0.12); color: #4ade80; }
+
+.habit-xp { font-weight: 700; color: var(--gold-primary); font-size: 0.85rem; white-space: nowrap; }
+
+.habit-actions { display: flex; gap: 6px; }
+
+/* Timer */
+.habit-timer-container { display: none; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 20px; margin-top: 8px; text-align: center; }
+.habit-timer-container.active { display: block; animation: slideUp 0.3s; }
+.timer-display { font-size: 2.5rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold-primary); }
+.timer-controls { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+
+@media (max-width: 768px) {
+    .habits-header { flex-direction: column; gap: 12px; align-items: stretch; }
+    .habit-item { flex-wrap: wrap; }
+}

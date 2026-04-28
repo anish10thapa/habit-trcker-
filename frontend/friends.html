@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><link rel="icon" type="image/png" href="assets/logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitNet — Friends</title>
+    <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/friends.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-layout">
+    <div class="main-content">
+        <div class="page-header"><h1>Friend Zone 👥</h1><p>Connect, compete, and grow together</p></div>
+
+        <div class="search-bar">
+            <input type="text" class="form-input" id="searchInput" placeholder="Search users by name or WhatsApp number...">
+            <button class="btn btn-primary" id="searchBtn">Search</button>
+        </div>
+        <div id="searchResults" style="margin-bottom:20px"></div>
+
+        <!-- Friends XP Comparison Charts -->
+        <div style="background:var(--glass-bg);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:20px;margin-bottom:20px">
+            <h3 style="font-weight:700;margin-bottom:12px">📊 Friends Comparison</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:16px">
+                <div style="background:var(--bg-elevated);border-radius:var(--radius-md);padding:16px">
+                    <h4 style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px">XP Ranking</h4>
+                    <div style="height:200px"><canvas id="friendsXPChart"></canvas></div>
+                </div>
+                <div style="background:var(--bg-elevated);border-radius:var(--radius-md);padding:16px">
+                    <h4 style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px">Level & Streak</h4>
+                    <div style="height:200px"><canvas id="friendsLevelChart"></canvas></div>
+                </div>
+            </div>
+            <div id="friendsRankList" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+
+        <div class="friends-layout">
+            <div>
+                <div class="friends-section">
+                    <h3>👥 My Friends</h3>
+                    <div id="friendsList"></div>
+                </div>
+                <div class="friends-section requests-section">
+                    <h3>📩 Friend Requests</h3>
+                    <div id="requestsList"></div>
+                </div>
+            </div>
+            <div>
+                <div class="friends-section">
+                    <h3>⚔️ Battles</h3>
+                    <div id="battlesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Battle Modal -->
+<div class="modal-overlay" id="battleModal">
+    <div class="modal">
+        <div class="modal-header"><h2>⚔️ Create Battle</h2><div class="modal-close" onclick="Utils.hideModal('battleModal')">✕</div></div>
+        <form id="battleForm">
+            <div class="form-group"><label>Duration (minutes)</label><input type="number" class="form-input" id="battleDuration" value="30" min="5"></div>
+            <div class="form-group" style="display:flex;align-items:center;gap:8px">
+                <input type="checkbox" id="battleCamera" checked>
+                <label for="battleCamera">Camera Required</label>
+            </div>
+            <input type="hidden" id="battleOpponentId">
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">⚔️ Send Challenge</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/utils.js"></script><script src="js/nav.js"></script>
+<script src="js/friends.js"></script>
+</body>
+</html>

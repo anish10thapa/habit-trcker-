@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><link rel="icon" type="image/png" href="assets/logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitNet — Comparison Boards</title>
+    <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/comparison.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-layout">
+    <div class="main-content">
+        <div class="page-header"><h1>Comparison Boards 📊</h1><p>Track progress across daily, weekly, monthly & yearly</p></div>
+
+        <!-- Period Tabs -->
+        <div class="period-tabs" id="periodTabs">
+            <button class="period-tab active" data-period="daily">Daily</button>
+            <button class="period-tab" data-period="weekly">Weekly</button>
+            <button class="period-tab" data-period="monthly">Monthly</button>
+            <button class="period-tab" data-period="yearly">Yearly</button>
+        </div>
+
+        <!-- My Progress Section -->
+        <div class="comp-section">
+            <h2 class="section-title">📈 My Progress</h2>
+            <div class="comp-stats-row" id="myStatsRow">
+                <div class="comp-stat"><div class="comp-val" id="myCompleted">0</div><div class="comp-label">Completed</div></div>
+                <div class="comp-stat"><div class="comp-val" id="myMissed">0</div><div class="comp-label">Missed</div></div>
+                <div class="comp-stat"><div class="comp-val" id="myXP">0</div><div class="comp-label">XP Earned</div></div>
+                <div class="comp-stat"><div class="comp-val" id="myRate">0%</div><div class="comp-label">Success Rate</div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-box"><h3>Completion Trend</h3><div class="chart-wrap"><canvas id="myTrendChart"></canvas></div></div>
+                <div class="chart-box"><h3>XP Earned</h3><div class="chart-wrap"><canvas id="myXPChart"></canvas></div></div>
+            </div>
+        </div>
+
+        <!-- Individual Habits Section -->
+        <div class="comp-section">
+            <h2 class="section-title">🎯 Individual Habit Breakdown</h2>
+            <div class="chart-row">
+                <div class="chart-box full"><h3>Per-Habit Completion Rate</h3><div class="chart-wrap"><canvas id="habitBreakdownChart"></canvas></div></div>
+            </div>
+            <div id="habitDetailsList" class="habit-details-grid"></div>
+        </div>
+
+        <!-- Friends Comparison -->
+        <div class="comp-section">
+            <h2 class="section-title">👥 Friends Comparison</h2>
+            <div class="chart-row">
+                <div class="chart-box full"><h3>XP Comparison</h3><div class="chart-wrap"><canvas id="friendsXPChart"></canvas></div></div>
+            </div>
+            <div id="friendsRankList" class="rank-list"></div>
+        </div>
+
+        <!-- Global Stats & Leaderboard -->
+        <div class="comp-section">
+            <h2 class="section-title">🌍 Global Comparison</h2>
+            <div class="comp-stats-row" id="globalStatsRow">
+                <div class="comp-stat"><div class="comp-val" id="gTotalUsers">0</div><div class="comp-label">Total Users</div></div>
+                <div class="comp-stat"><div class="comp-val" id="gMyRank">#0</div><div class="comp-label">Your Rank</div></div>
+                <div class="comp-stat"><div class="comp-val" id="gPercentile">0%</div><div class="comp-label">Top Percentile</div></div>
+                <div class="comp-stat"><div class="comp-val" id="gMyXP">0</div><div class="comp-label">Your XP</div></div>
+                <div class="comp-stat"><div class="comp-val" id="gTopXP">0</div><div class="comp-label">#1 XP</div></div>
+                <div class="comp-stat"><div class="comp-val" id="gAvgXP">0</div><div class="comp-label">Avg XP</div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-box"><h3>Rank Distribution</h3><div class="chart-wrap"><canvas id="rankDistChart"></canvas></div></div>
+                <div class="chart-box"><h3>Level Distribution</h3><div class="chart-wrap"><canvas id="levelDistChart"></canvas></div></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-box full"><h3>🏆 Top Players XP</h3><div class="chart-wrap"><canvas id="globalChart"></canvas></div></div>
+            </div>
+            <div id="globalRankList" class="rank-list"></div>
+        </div>
+    </div>
+</div>
+
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/utils.js"></script><script src="js/nav.js"></script>
+<script src="js/comparison.js"></script>
+</body>
+</html>

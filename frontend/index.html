@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="assets/logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HabitNet — Your AI-powered productivity and habit tracking platform. Build better habits, track progress, and level up your life.">
+    <title>HabitNet — Login</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left: Branding -->
+        <div class="auth-branding">
+            <div class="particles" id="particles"></div>
+            <div class="brand-hero">
+                <img src="assets/logo.png" alt="HabitNet" class="hero-logo-img" style="width:100px;height:100px;border-radius:20px">
+                <h1>HabitNet</h1>
+                <p>Your AI-powered productivity companion. Build habits, track progress, compete with friends, and level up your life.</p>
+                <div class="brand-features">
+                    <div class="brand-feature">
+                        <div class="feature-icon">⚡</div>
+                        <span>XP & Level System — gamify your progress</span>
+                    </div>
+                    <div class="brand-feature">
+                        <div class="feature-icon">🤖</div>
+                        <span>AI Study Helper — solve problems instantly</span>
+                    </div>
+                    <div class="brand-feature">
+                        <div class="feature-icon">⚔️</div>
+                        <span>Battle Friends — compete and grow together</span>
+                    </div>
+                    <div class="brand-feature">
+                        <div class="feature-icon">📊</div>
+                        <span>Beautiful Analytics — visualize your journey</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Auth Forms -->
+        <div class="auth-form-panel">
+            <div class="auth-card animate-scale-in">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-form="login" id="loginTab">Login</div>
+                    <div class="auth-tab" data-form="signup" id="signupTab">Sign Up</div>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth-form active" id="loginForm">
+                    <h2>Welcome back</h2>
+                    <p class="auth-subtitle">Continue your productivity journey</p>
+                    <div class="form-group">
+                        <label for="loginPhone">WhatsApp Number</label>
+                        <input type="tel" id="loginPhone" class="form-input" placeholder="Enter your WhatsApp number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" style="width:100%" id="loginBtn">
+                        Login
+                    </button>
+                </form>
+
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm">
+                    <h2>Create Account</h2>
+                    <p class="auth-subtitle">Start your journey to greatness</p>
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" class="form-input" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPhone">WhatsApp Number</label>
+                        <input type="tel" id="signupPhone" class="form-input" placeholder="Enter your WhatsApp number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" class="form-input" placeholder="Create a password (min 6 chars)" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" style="width:100%" id="signupBtn">
+                        Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

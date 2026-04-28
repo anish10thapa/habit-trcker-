@@ -1,0 +1,70 @@
+/* Dashboard Styles */
+.stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 28px; }
+.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+.chart-card { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 24px; }
+.chart-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 16px; color: var(--text-secondary); }
+.chart-wrapper { position: relative; height: 250px; }
+
+.bottom-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+
+/* Leaderboard */
+.leaderboard-card { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 24px; }
+.leaderboard-tabs { display: flex; gap: 4px; background: var(--bg-input); border-radius: var(--radius-sm); padding: 3px; margin-bottom: 16px; }
+.lb-tab { flex: 1; padding: 6px 10px; text-align: center; font-size: 0.78rem; font-weight: 600; cursor: pointer; border-radius: 4px; color: var(--text-secondary); transition: all var(--transition-fast); }
+.lb-tab.active { background: var(--gold-gradient); color: #0a0a0f; }
+.lb-entry { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-md); transition: background var(--transition-fast); margin-bottom: 4px; }
+.lb-entry:hover { background: rgba(246,195,67,0.04); }
+.lb-entry.current-user { background: rgba(246,195,67,0.06); border: 1px solid rgba(246,195,67,0.1); }
+.lb-position { font-weight: 800; font-size: 0.88rem; width: 28px; text-align: center; color: var(--text-muted); }
+.lb-position.top-1 { color: #ffd700; }
+.lb-position.top-2 { color: #c0c0c0; }
+.lb-position.top-3 { color: #cd7f32; }
+.lb-info { flex: 1; }
+.lb-name { font-weight: 600; font-size: 0.88rem; }
+.lb-stats { font-size: 0.75rem; color: var(--text-secondary); }
+
+/* Activity Feed */
+.activity-card { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 24px; max-height: 400px; overflow-y: auto; }
+.activity-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-default); }
+.activity-item:last-child { border-bottom: none; }
+.activity-icon { font-size: 1.3rem; }
+.activity-text { flex: 1; font-size: 0.85rem; color: var(--text-secondary); }
+.activity-text strong { color: var(--text-primary); }
+.activity-time { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; }
+
+/* Daily Challenge */
+.daily-challenge { background: linear-gradient(135deg, rgba(246,195,67,0.08) 0%, rgba(232,163,23,0.04) 100%); border: 1px solid rgba(246,195,67,0.15); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 28px; display: flex; align-items: center; gap: 16px; }
+.daily-challenge .challenge-icon { font-size: 2rem; }
+.daily-challenge .challenge-info { flex: 1; }
+.daily-challenge .challenge-info h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+.daily-challenge .challenge-info p { font-size: 0.82rem; color: var(--text-secondary); }
+.daily-challenge .challenge-xp { font-weight: 700; color: var(--gold-primary); font-size: 0.9rem; }
+
+/* Heatmap */
+.heatmap-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.heatmap-cell { aspect-ratio: 1; border-radius: 3px; background: var(--bg-input); transition: all var(--transition-fast); position: relative; }
+.heatmap-cell.level-1 { background: rgba(246,195,67,0.15); }
+.heatmap-cell.level-2 { background: rgba(246,195,67,0.3); }
+.heatmap-cell.level-3 { background: rgba(246,195,67,0.5); }
+.heatmap-cell.level-4 { background: rgba(246,195,67,0.75); }
+.heatmap-cell.missed { background: rgba(239,68,68,0.2); }
+
+@media (max-width: 1200px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .charts-grid, .bottom-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .chart-card { padding: 16px; }
+    .chart-wrapper { height: 200px; }
+    .leaderboard-card { padding: 16px; }
+    .activity-card { padding: 16px; max-height: 300px; }
+    .daily-challenge { flex-wrap: wrap; padding: 14px; }
+    .heatmap-grid { gap: 2px; }
+}
+@media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lb-entry { gap: 8px; padding: 8px; }
+    .lb-name { font-size: 0.8rem; }
+    .lb-stats { font-size: 0.7rem; }
+}

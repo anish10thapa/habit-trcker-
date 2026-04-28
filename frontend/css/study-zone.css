@@ -1,0 +1,22 @@
+/* Study Zone */
+.study-container { max-width: 700px; margin: 0 auto; }
+.study-timer-card { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); padding: 40px; text-align: center; }
+.timer-circle { width: 260px; height: 260px; border-radius: 50%; border: 6px solid var(--border-default); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; position: relative; }
+.timer-circle.active { border-color: var(--gold-primary); animation: glow 2s infinite; }
+.timer-circle .big-time { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold-primary); }
+.timer-circle .time-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px; }
+.study-controls { display: flex; gap: 12px; justify-content: center; margin-bottom: 24px; }
+
+.camera-preview { margin-top: 20px; background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden; position: relative; }
+.camera-preview video { width: 100%; max-height: 280px; object-fit: cover; display: block; }
+.camera-toggle { display: flex; align-items: center; gap: 8px; justify-content: center; padding: 12px; cursor: pointer; }
+.camera-toggle input[type="checkbox"] { accent-color: var(--gold-primary); }
+
+.study-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.study-stat { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px; text-align: center; }
+.study-stat .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--gold-primary); }
+.study-stat .stat-lbl { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
+
+.study-history { margin-top: 32px; }
+.session-item { display: flex; align-items: center; gap: 16px; padding: 14px; background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); margin-bottom: 8px; }
+.session-item .session-date { font-size: 0.82rem; color: var(--text-secondary); }

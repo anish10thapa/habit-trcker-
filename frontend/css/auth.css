@@ -1,0 +1,212 @@
+/* ============================================================
+   Auth Page Styles
+   ============================================================ */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    background: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Left Panel - Branding */
+.auth-branding {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 30% 50%, rgba(246, 195, 67, 0.06) 0%, transparent 60%),
+        var(--bg-secondary);
+}
+
+.auth-branding::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, var(--gold-primary) 50%, transparent 100%);
+    opacity: 0.2;
+}
+
+.brand-hero {
+    text-align: center;
+    max-width: 420px;
+}
+
+.brand-hero .hero-logo {
+    width: 80px;
+    height: 80px;
+    background: var(--gold-gradient);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #0a0a0f;
+    margin: 0 auto 28px;
+    box-shadow: 0 10px 40px rgba(246, 195, 67, 0.3);
+}
+
+.brand-hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+}
+
+.brand-hero p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.brand-features {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+}
+
+.brand-feature .feature-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(246, 195, 67, 0.08);
+    border: 1px solid rgba(246, 195, 67, 0.15);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Right Panel - Form */
+.auth-form-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 40px;
+    box-shadow: var(--shadow-xl);
+}
+
+.auth-card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.auth-card .auth-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-input);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    margin-bottom: 28px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.auth-tab.active {
+    background: var(--gold-gradient);
+    color: #0a0a0f;
+}
+
+.auth-form { display: none; }
+.auth-form.active { display: block; animation: fadeIn 0.3s ease-out; }
+
+.auth-form .form-group { margin-bottom: 18px; }
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.auth-footer a {
+    color: var(--gold-primary);
+    font-weight: 600;
+}
+
+/* Floating Particles */
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(246, 195, 67, 0.3);
+    border-radius: 50%;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .auth-container { flex-direction: column; }
+    .auth-branding {
+        padding: 40px 20px;
+        flex: none;
+    }
+    .auth-branding::after { display: none; }
+    .brand-hero h1 { font-size: 2rem; }
+    .brand-features { display: none; }
+    .auth-form-panel { padding: 20px; }
+    .auth-card { padding: 28px; }
+}

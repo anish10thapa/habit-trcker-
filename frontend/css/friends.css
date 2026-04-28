@@ -1,0 +1,24 @@
+/* Friends & Battles */
+.friends-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.friends-section { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 24px; }
+.friends-section h3 { font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+
+.friend-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 8px; transition: all var(--transition-fast); }
+.friend-item:hover { border-color: var(--border-hover); }
+.friend-info { flex: 1; }
+.friend-name { font-weight: 600; font-size: 0.9rem; }
+.friend-stats { font-size: 0.75rem; color: var(--text-secondary); }
+.friend-actions { display: flex; gap: 6px; }
+
+.search-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+.search-bar input { flex: 1; }
+
+/* Battle Card */
+.battle-card { background: linear-gradient(135deg, rgba(246,195,67,0.06), rgba(239,68,68,0.04)); border: 1px solid rgba(246,195,67,0.15); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 12px; }
+.battle-vs { display: flex; align-items: center; justify-content: space-around; text-align: center; margin: 16px 0; }
+.battle-vs .vs-text { font-size: 1.5rem; font-weight: 900; color: var(--danger); }
+.battle-status { text-align: center; }
+
+.requests-section { margin-top: 24px; }
+
+@media (max-width: 768px) { .friends-layout { grid-template-columns: 1fr; } }

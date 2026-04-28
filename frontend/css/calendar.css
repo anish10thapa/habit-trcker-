@@ -1,0 +1,25 @@
+/* Calendar Styles */
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.calendar-nav { display: flex; align-items: center; gap: 16px; }
+.calendar-nav .month-title { font-size: 1.2rem; font-weight: 700; min-width: 180px; text-align: center; }
+.calendar-nav button { background: var(--bg-elevated); border: 1px solid var(--border-default); color: var(--text-primary); width: 36px; height: 36px; border-radius: var(--radius-md); cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all var(--transition-fast); }
+.calendar-nav button:hover { border-color: var(--gold-primary); background: rgba(246,195,67,0.1); }
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.calendar-day-label { text-align: center; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); padding: 8px; }
+.calendar-day { aspect-ratio: 1; background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all var(--transition-fast); position: relative; min-height: 60px; }
+.calendar-day:hover { border-color: var(--border-hover); }
+.calendar-day.today { border-color: var(--gold-primary); background: rgba(246,195,67,0.05); }
+.calendar-day.has-event::after { content: ''; position: absolute; bottom: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-primary); }
+.calendar-day.completed { background: rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.2); }
+.calendar-day.missed { background: rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.15); }
+.calendar-day .day-num { font-weight: 600; font-size: 0.88rem; }
+.calendar-day.empty { background: transparent; border-color: transparent; cursor: default; }
+
+.events-sidebar { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 24px; }
+.event-item { padding: 12px; border-radius: var(--radius-md); border-left: 3px solid var(--gold-primary); background: var(--bg-card); margin-bottom: 8px; }
+.event-item .event-title { font-weight: 600; font-size: 0.88rem; }
+.event-item .event-time { font-size: 0.75rem; color: var(--text-secondary); }
+
+.calendar-layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+@media (max-width: 900px) { .calendar-layout { grid-template-columns: 1fr; } }

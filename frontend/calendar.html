@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="assets/logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitNet — Calendar</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/calendar.css">
+</head>
+<body>
+<div class="app-layout">
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Calendar</h1>
+            <p>Track your events and habit completion</p>
+        </div>
+
+        <div class="calendar-layout">
+            <div>
+                <div class="calendar-header">
+                    <div class="calendar-nav">
+                        <button id="prevMonth">◀</button>
+                        <div class="month-title" id="monthTitle">April 2026</div>
+                        <button id="nextMonth">▶</button>
+                    </div>
+                    <button class="btn btn-primary" id="addEventBtn">+ Add Event</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+            <div class="events-sidebar">
+                <h3 style="font-weight:700;margin-bottom:16px">Events</h3>
+                <div id="eventsList">
+                    <div class="empty-state"><p>Select a date to see events</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Event Modal -->
+<div class="modal-overlay" id="addEventModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Add Event</h2>
+            <div class="modal-close" onclick="Utils.hideModal('addEventModal')">✕</div>
+        </div>
+        <form id="eventForm">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" class="form-input" id="eventTitle" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-input" id="eventDesc" rows="2"></textarea>
+            </div>
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" class="form-input" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" class="form-input" id="eventTime">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Color</label>
+                <input type="color" class="form-input" id="eventColor" value="#f6c343" style="height:40px;padding:4px">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Save Event</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/calendar.js"></script>
+</body>
+</html>

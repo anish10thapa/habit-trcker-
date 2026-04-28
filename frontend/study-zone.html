@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><link rel="icon" type="image/png" href="assets/logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitNet — Study Zone</title>
+    <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/study-zone.css">
+</head>
+<body>
+<div class="app-layout">
+    <div class="main-content">
+        <div class="page-header"><h1>Study Zone 📚</h1><p>Focus, study, earn XP</p></div>
+        <div class="study-container">
+            <div class="study-timer-card">
+                <div class="timer-circle" id="timerCircle">
+                    <div>
+                        <div class="big-time" id="studyTime">01:00:00</div>
+                        <div class="time-label" id="studyStatus">Ready to study</div>
+                    </div>
+                </div>
+                <div class="study-controls">
+                    <button class="btn btn-primary btn-lg" id="startStudy">▶ Start Session</button>
+                    <button class="btn btn-secondary btn-lg" id="pauseStudy" style="display:none">⏸ Pause</button>
+                    <button class="btn btn-danger btn-lg" id="stopStudy" style="display:none">⏹ End Session</button>
+                </div>
+
+                <div class="camera-toggle">
+                    <input type="checkbox" id="cameraCheck">
+                    <label for="cameraCheck">📷 Enable Camera (bonus +20% XP)</label>
+                </div>
+                <div class="camera-preview" id="cameraContainer" style="display:none">
+                    <video id="cameraVideo" autoplay muted playsinline></video>
+                </div>
+
+                <div class="study-stats">
+                    <div class="study-stat"><div class="stat-val" id="totalSessions">0</div><div class="stat-lbl">Sessions</div></div>
+                    <div class="study-stat"><div class="stat-val" id="totalMinutes">0</div><div class="stat-lbl">Minutes</div></div>
+                    <div class="study-stat"><div class="stat-val" id="totalStudyXP">0</div><div class="stat-lbl">XP Earned</div></div>
+                </div>
+            </div>
+
+            <div class="study-history">
+                <h3 style="font-weight:700;margin-bottom:12px">Recent Sessions</h3>
+                <div id="sessionHistory"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/utils.js"></script><script src="js/nav.js"></script>
+<script src="js/study-zone.js"></script>
+</body>
+</html>
